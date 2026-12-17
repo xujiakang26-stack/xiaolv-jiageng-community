@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><link rel="icon" href="icon.svg">
+<title>小绿漫游嘉庚 · 手机试玩</title>
+<style>
+*{box-sizing:border-box}body{min-height:100svh;margin:0;display:grid;place-items:center;background:#e9eee2;color:#123f35;font:15px/1.7 system-ui,"PingFang SC",sans-serif;padding:26px}main{width:min(914px,100%);background:#fffcf2;display:grid;grid-template-columns:1fr 1fr;border-radius:30px;overflow:hidden;box-shadow:0 24px 90px #162d3017}aside{min-height:515px;padding:34px;color:#fffbea;background:linear-gradient(#0926238f,#0e393209 50%,#092a26f0),url(share.jpg) center/cover;display:flex;flex-direction:column;justify-content:space-between}aside div{display:flex;align-items:center;gap:12px;font-weight:650}aside img{width:44px;border-radius:50%}
+aside p{margin:0;font-size:14px}section{padding:32px;text-align:center}small{font-size:12px;color:#496655}h1{font:700 27px "Songti SC",serif;margin:5px 0 12px}#code{display:grid;place-items:center}svg{width:clamp(192px,32vh,288px);height:auto;border:1px solid #19332022;border-radius:15px}
+#state{margin:8px auto 14px;font-size:14px;max-width:310px}button{cursor:pointer;background:#174f41;border:0;border-radius:60px;color:#fefff3;padding:11px 17px;font:600 14px system-ui}button.secondary{color:#174f41;background:#e5eede}button:disabled{opacity:.5}details{text-align:left;margin-top:18px;border-top:1px solid #cedbd0;padding-top:12px;color:#3b6358;font-size:13px}summary{cursor:pointer}
+@media(max-width:700px){main{grid-template-columns:1fr}aside{min-height:120px;padding:22px;gap:14px}aside img{width:32px}section{padding:20px}body{padding:12px}}
+</style></head><body>
+<main><aside><div><img src="icon.svg" alt="">小绿漫游嘉庚　·　RC5</div><p>横握手机，左手转向，右手按油门。<br>上滑加速，按 ↓ 刹停，松开再按倒车。<br>点背包下车，用圆形摇杆走走。</p></aside>
+<section><small>仅限自用　/　局域网试玩</small><h1 id="title">连接你的手机</h1>
+<div id="code"></div><p id="state" role="status">正在准备配对…</p>
+<button id="again">重新配对</button> <button class="secondary" id="stop">关闭试玩</button>
+<details><summary>扫码打不开，或切换了网络？</summary>让电脑和手机连同一个可信 Wi-Fi，保持电脑唤醒。校园网可能隔离设备，可改用个人热点，再点「重新配对」。若系统询问，允许本地网络访问。请用系统相机扫码，直接在 Safari 或 Chrome 中打开，勿使用在线扫码工具。<br>配对限一个浏览器，重新配对会撤销旧连接。局域网使用 HTTP，勿转发二维码。存档留在当前手机浏览器，换网络前可在设置里导出。关闭试玩后已经载入的游戏仍可在内存中运行。</details>
+</section></main>
+<script>
+const $=id=>document.getElementById(id)
+let lock=false,last=''
+async function update(action){
+ if(lock)return
+ lock=true;$('again').disabled=$('stop').disabled=true
+ try{
+ const r=await fetch('/'+action,{method:'POST',headers:{'X-Preview':'local'}})
+ if(!r.ok)throw new Error(await r.text())
+ const {mode,qr,until}=await r.json()
+ const mins=Math.max(1,Math.ceil((until-Date.now())/60000))
+ if(qr!==last){$('code').innerHTML=qr;last=qr}
+ $('stop').hidden=mode==='off'
+ $('title').textContent=mode==='waiting'?'用手机相机扫码':mode==='playing'?'手机已配对':'试玩已关闭'
+ $('state').textContent=mode==='waiting'?'手机和 电脑 连同一可信 Wi-Fi，扫码后在浏览器打开。单次码剩余 '+mins+' 分钟。':mode==='playing'?'仅已配对的浏览器可加载游戏。剩余 '+mins+' 分钟。保持电脑唤醒，玩完可关闭。':'需要时可再次开启。'
+ }catch(e){$('code').textContent='';last='';$('title').textContent='暂时无法配对';$('state').textContent=e.message||'请检查网络。'}
+ finally{lock=false;$('again').disabled=$('stop').disabled=false}
+}
+$('again').onclick=()=>update('again');$('stop').onclick=()=>update('stop')
+update('start');setInterval(()=>{if(!document.hidden&&last||$('title').textContent==='手机已配对')update('state')},3500)
+</script></body></html>

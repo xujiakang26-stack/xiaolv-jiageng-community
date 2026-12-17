@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>小绿漫游嘉庚 2.0 · 骑上小绿，再逛一次我们的大学</title>
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#144941">
+<meta name="description" content="厦门大学嘉庚学院非官方三维校园漫游。骑过主三，走进图书馆，在月亮桥等一场日落。免登录，照片和进度保存在本机。">
+<meta property="og:title" content="小绿漫游嘉庚 · 再逛一次我们的大学">
+<meta property="og:type" content="website"><meta property="og:description" content="从中门到栖霞湖，和小绿一起，走过十六站校园时光。厦门大学嘉庚学院非官方校园创作。">
+<!--SOCIAL--><link rel="icon" href="ICON_URL">
+<style>/*STYLE*/</style></head><body>
+<canvas id="ride" tabindex="0" aria-label="小绿漫游嘉庚，按 WASD 或方向键移动，长按 Shift 加速，按 N 进入光落嘉庚，按 H 查看玩法"></canvas>
+<div id="hud"></div><div id="panel"></div><div id="notices" role="status"></div>
+<div id="boot" role="status"><img src="ICON_URL" width="70" height="70" alt=""><b>小绿漫游嘉庚</b><progress max="100" value="3"></progress><span>在中门等你…</span><button hidden>重新载入</button></div>
+<!--LICENSE-->
+<script>
+(function(){
+var b=document.querySelector('#boot'),msg=b.querySelector('span'),meter=b.querySelector('progress')
+b.querySelector('button').addEventListener('click',function(){location.reload()})
+function fail(reason){msg.textContent=reason;b.querySelector('button').hidden=false;meter.hidden=true;document.body.classList.remove('ready')}
+window.addEventListener('error',function(){if(!document.body.classList.contains('ready')&&!meter.hidden)fail('校园加载中断，请检查图形加速和网络后重试。')})
+var canvas=document.querySelector('#ride')
+canvas.addEventListener('webglcontextlost',function(e){e.preventDefault();fail('图形资源不足，校园暂时离线。请关闭其他占用显卡的标签后重新载入。')})
+if(!window.WebGL2RenderingContext||!canvas.getContext('webgl2',{antialias:true,powerPreference:'high-performance'})){fail('当前浏览器无法开启 WebGL 2。请启用硬件加速，或在新版 Safari、Chrome 或 Edge 中打开。');return}
+window.campusFailure=fail;window.campusLoad=function(n,t){meter.value=n;msg.textContent=t}
+function start(){/*GAME*/}
+requestAnimationFrame(function(){setTimeout(start,0)})
+})()
+</script></body></html>

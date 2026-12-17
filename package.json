@@ -1,0 +1,28 @@
+{
+  "name": "xujc-ride",
+  "version": "2.0.0-rc.5",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "esbuild": "^0.25.10",
+    "lucide": "^0.544.0",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.60.0",
+    "qrcode-terminal": "0.12.0"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "release": "node build.mjs --release",
+    "portable": "node build.mjs --portable --play --notices",
+    "start": "node tools/serve-dist.mjs",
+    "phone": "node tools/phone.mjs",
+    "test": "node tools/community-test.mjs",
+    "test:site": "node tools/audit-dist.mjs && node tools/site-test.mjs",
+    "test:guide": "node tools/path-test.mjs && node tools/guide-test.mjs && node tools/residence-test.mjs && node tools/drive-keys-test.mjs",
+    "test:game": "node tools/check.mjs smoke && node tools/check.mjs touch && node tools/check.mjs checkpaths && node tools/check.mjs routes && node tools/check.mjs experience && node tools/check.mjs atlas-test && node tools/check.mjs trail-test && node tools/check.mjs cinema-test && node tools/check.mjs light-ui && node tools/check.mjs quality-test",
+    "bench": "node tools/frame-bench.mjs"
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}

@@ -1,0 +1,121 @@
+/* Live campus guide. All drawing positions are derived from the game plane. */
+#panel.map{padding: max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+#panel.map article{display:grid;grid-template-columns:minmax(0,1fr) clamp(215px,23vw,286px);grid-template-rows:auto auto minmax(0,1fr) auto;gap:14px;width:min(1180px,100%);height:min(790px,95%);max-height:100%;padding:22px 23px;overflow:hidden;background:#fffcf3}
+#panel.map article header,#guideTabs,#panel.map article .tripEnd{grid-column:1/-1;margin:0}
+#panel.map article header p{font-size:12px}
+#guideTabs{display:flex;gap:5px;border-bottom:1px solid #d7e1d1;padding:0 0 9px}
+#guideTabs button{border-radius:13px;background:#e9efdf;font-size:14px;padding:10px 16px;white-space:nowrap;min-width:0}
+#guideTabs button[aria-pressed=true]{background:#145842;color:#fffbea}
+#guideTabs small{font-size:10px;opacity:.8}
+.guidePlot,.guideSide{min-width:0;min-height:0}
+.guidePlot{position:relative;isolation:isolate;background:#c6dfbf;border-radius:16px;overflow:hidden}
+.guidePlot canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+.guidePlot canvas:active{cursor:grabbing}
+.guidePlot small,.plotKey{border-radius:9px;background:#fffdf0eb;position:absolute;left:7px;pointer-events:none;font:600 10px/1.2 var(--font);padding:4px 7px}
+.guidePlot small{bottom:6px}
+.plotKey{top:7px;display:flex;gap:9px}
+.plotTools{display:grid;position:absolute;top:8px;right:7px;gap:3px}
+.plotTools button{background:#fffef4ef;box-shadow:0 1px 4px #18473926;width:34px;height:34px;border-radius:11px;touch-action:manipulation}
+.guideSide{display:flex;flex-direction:column;gap:8px}
+.guideSide label:not([hidden]){display:flex;align-items:center;gap:6px;background:white;border:1px solid #bacdbf;border-radius:12px;padding:0 10px;color:#548271}
+#findPlace{width:100%;min-width:0;appearance:none;font:500 14px var(--font);padding:10px 0;outline:0;border:none;background:transparent;color:var(--ink);user-select:text;-webkit-user-select:text}
+.guideSide label:focus-within{outline:2px solid #58a979}
+#guideList{min-height:0;flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a0baa6 transparent}
+#guideList button{cursor:pointer;width:100%;min-height:43px;padding:6px 9px;justify-content:flex-start;gap:9px;border-radius:11px;text-align:left;position:relative}
+#guideList b{display:grid;place-items:center;font:700 12px var(--font);border-radius:50%;background:#e0ecde;width:26px;height:26px;flex:none}
+#guideList button small{margin-left:auto;font:500 11px var(--font);color:#607868;white-space:nowrap}
+#guideList b.house{color:#98532b;background:#f5e6cf}
+#guideList b.been{color:white;background:#488969}
+#guideList button.chosen{background:#f6e4ce;color:#963c20}
+#guideList button.chosen b{background:#bd4c28;color:white}
+#guideList button[data-leg]:not(:last-child):after{content:'';position:absolute;left:21px;top:calc(50% + 13px);width:2px;height:calc(100% - 26px);background:#b1c9ab}
+#guideList button:focus-visible{outline-offset:-3px}
+#panel.map .tripEnd em{display:inline-block;font:600 13px var(--font);color:#a74823;margin-left:7px}
+#panel.map .tripEnd{padding-top:13px;display:flex;align-items:center;gap:9px;flex-wrap:nowrap}
+#panel.map .tripEnd p{margin-top:2px}
+#panel.map .dest{margin:0 0 0 auto;width:auto;flex:none}
+#panel.map .secondary{background:#e0eddc;color:var(--ink);box-shadow:none}
+.readRoute{display:inline-flex;color:#17634a;font:700 13px var(--font);text-decoration:underline;text-underline-offset:3px;padding:5px 8px;white-space:nowrap}
+#guideList button:hover:not(.chosen),.plotTools button:hover{background:#ebf3df}
+@media(max-width:850px),(max-height:550px){
+ #panel.map article{grid-template-columns:minmax(0,1fr) clamp(185px,29vw,245px);gap:8px;padding:13px;height:100%}
+ #panel.map article header>i{width:32px;height:32px}
+ #panel.map article header h2{font-size:18px}
+ #panel.map article header p{font-size:10px}
+ #guideTabs{padding-bottom:3px;border:0}
+ #guideTabs button{font-size:12px;padding:8px 11px}
+ #guideList button{font-size:12px;gap:5px;padding:3px 5px;min-height:37px}
+ #guideList button small{font-size:10px}
+ #guideList button[data-leg]:not(:last-child):after{left:17px}
+ .guideSide{gap:4px}
+ #findPlace{font-size:16px;padding:5px 0}
+ #findPlace::placeholder{font-size:12px}
+ #panel.map .tripEnd{padding-top:7px}
+ #panel.map .tripEnd .primary{min-height:36px;font-size:12px;padding:7px 12px}
+ #panel.map .tripEnd strong{font-size:14px}
+ #panel.map .tripEnd em,#panel.map .tripEnd p{font-size:11px}
+ .readRoute{font-size:11px;padding:5px}
+ .guidePlot small,.plotKey{font-size:9px;padding:3px 5px}
+}
+@media(max-height:460px) and (orientation:landscape){
+ #panel.map{padding-top:max(3px,env(safe-area-inset-top));padding-bottom:max(5px,env(safe-area-inset-bottom))}
+ #panel.map article{padding:7px 11px;gap:5px 10px;border-radius:16px;grid-template-rows:auto minmax(0,1fr) auto}
+ #panel.map article header{grid-row:1;height:34px}
+ #panel.map article header>i,#panel.map article header p{display:none}
+ #panel.map article header .round{width:32px;height:32px}
+ #panel.map article header h2{font-size:15px}
+ #guideTabs{grid-row:1;justify-self:center;padding:0;z-index:1;align-self:center;margin-left:25px}
+ #guideTabs button{padding:7px 10px}
+ .guidePlot{border-radius:10px}
+ .plotTools button{width:30px;height:30px}
+ #panel.map .tripEnd{padding-top:3px}
+ #panel.map .tripEnd p{margin:0}
+}
+@media(max-width:690px){
+ #guideTabs small{display:none}
+ #guideTabs button{padding-inline:7px}
+ #panel.map .tripEnd .primary{padding:7px 9px}
+}
+@media(max-width:640px) and (orientation:portrait),(max-width:525px){
+ #panel.map article{grid-template-columns:1fr;grid-template-rows:auto auto minmax(148px,1.1fr) minmax(86px,1fr) auto;gap:7px;padding:11px}
+ #panel.map article header{grid-row:auto}
+ #guideTabs{grid-row:auto;justify-self:stretch;margin:0;padding:0;gap:3px}
+ #guideTabs button{font-size:12px;padding:9px 3px;flex:1 0 auto}
+ #guideList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:1px 4px}
+ #guideList button{font-size:12px;padding:4px;min-height:36px}
+ #guideList button small,#guideList button:after{display:none}
+ #guideList b{width:22px;height:22px;font-size:11px}
+ #panel.map .tripEnd{display:grid;grid-template-columns:1fr;gap:5px;padding-top:6px}
+ #panel.map .tripEnd .dest{width:100%}
+ #panel.map .tripEnd .primary{flex:1;padding-inline:4px;font-size:12px}
+ #panel.map .tripEnd p{margin:0}
+ .plotTools button{height:31px;width:31px}
+ .plotKey{gap:4px}
+}
+@media(max-height:610px) and (orientation:portrait){
+ #panel.map article{padding:8px;gap:5px;grid-template-rows:auto auto minmax(144px,1fr) minmax(80px,.9fr) auto}
+ #panel.map .tripEnd{gap:3px;padding-top:4px}
+ #panel.map article header p{display:none}
+ #guideTabs button{padding-inline:2px;font-size:11px}
+ .lightTally .readRoute{font-size:10px;padding:3px}
+ .lightTally span{max-width:68px}
+}
+@media(max-width:600px) and (orientation:landscape){
+ #panel.map article header h2{visibility:hidden}
+ #guideTabs{margin-left:0}
+ #panel.map .tripEnd p{display:none}
+}
+#hud #bearing{white-space:normal;line-height:1.2}
+
+#hud #bearing{max-width:215px;gap:5px}
+#hud #bearing>i{flex:none}
+#hud #bearing strong{font:700 12px var(--font)}
+#hud #bearing small{display:block;font:600 11px var(--font);opacity:.75;white-space:nowrap}
+@media(pointer:coarse),(max-width:760px),(max-height:500px){
+ #hud #bearing{max-width:144px;gap:4px;padding:5px 8px}
+ #hud #bearing strong,#hud #bearing small{font-size:10px}
+}
+@media(orientation:landscape) and (max-height:400px){
+ #hud #bearing{left:calc(max(var(--pad),env(safe-area-inset-left)) + 112px);top:max(var(--pad),env(safe-area-inset-top))}
+}
+

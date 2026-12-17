@@ -1,0 +1,142 @@
+/* Two thumbs below the horizon. Mirror whole pads, never the arrow order. */
+.driveOptions,#cruise span,#home .turnHint{display:none}
+@media(pointer:coarse),(max-width:760px),(max-height:525px){
+ .driveOptions{display:block;margin-bottom:14px}
+ .padTitle{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+ .padTitle h3{margin:0}
+ .fullBtn{font-size:12px;min-height:44px;color:#12634a;padding:0 12px;background:#eaf2dd;border-radius:16px}
+ #panel.help .round{width:44px;height:44px}
+ #panel.help header{margin-bottom:8px}
+ #panel.help article{scroll-padding-block:10px}
+ .driveOptions p{font-size:12px;line-height:1.6;color:#507063;margin-top:8px}
+ #hud{
+   --pedal:clamp(49px,min(15.4vw,18.5vh),80px);
+   --gutter:clamp(8px,3vmin,15px);
+   --padsize:calc(var(--pedal)*1.86 + var(--gutter));
+   --side:clamp(15px,4.6vw,50px);
+   --dock:calc(max(20px,env(safe-area-inset-bottom)) + clamp(6px,3vh,24px));
+ }
+ #hud #mobile{
+   left:0;bottom:var(--dock);
+   padding-inline:max(var(--side),env(safe-area-inset-left)) max(var(--side),env(safe-area-inset-right));
+   height:var(--padsize);gap:0
+ }
+ #mobile.mirror{flex-direction:row-reverse}
+ #hud #mobile .steering,#hud #mobile .pedals{
+   display:grid;grid-template-columns:repeat(2,var(--pedal));grid-template-rows:calc(var(--pedal)*.86) var(--pedal);gap:var(--gutter);place-items:center
+ }
+ #mobile .pedals{grid-template-areas:"boost ." "go brake"}
+ #mobile.mirror .pedals{grid-template-areas:". boost" "brake go"}
+ #mobile .steering{grid-template-areas:". ." "left right"}
+ #hud #mobile button{
+   position:static;width:var(--pedal);height:var(--pedal);border-radius:50%;
+   box-shadow:inset 0 0 0 3px #ffffff14,0 2px 7px #0e261f38;
+   background:#12372e6b;color:#fffef4;border:2px solid #fffef4cc;
+   gap:0;flex-direction:column;font-size:clamp(10px,3vmin,13px);font-weight:700;line-height:1.1;
+   transform:none;transition:background-color .075s,color .075s,box-shadow .075s;
+   -webkit-touch-callout:none
+ }
+ #hud #mobile button svg{width:49%;height:43%;stroke-width:3.1;pointer-events:none}
+ #hud #mobile button span{pointer-events:none;margin-top:-3%;margin-bottom:6%}
+ #hud #mobile [data-hold=KeyW]{grid-area:go;background:#dbfa8cde;color:#103d32;border-color:#f4ffd3}
+ #hud #mobile [data-hold=Boost]{grid-area:boost;color:#ffedb5;background:#4a331591;border-color:#ffe3a6;width:max(44px,82%);height:max(44px,95%)}
+ #hud #mobile [data-hold=Boost]:after{content:none}
+ #hud #mobile [data-hold=Boost] svg{fill:#ffe494;width:38%;height:38%;margin:4% 0 7%}
+ #hud #mobile [data-hold=Space]{grid-area:brake;background:#602a2099;color:#fff6ea;border-color:#ffdcc4}
+ #hud #mobile [data-hold=Space].backing{background:#3027217a}
+ #mobile [data-hold=KeyA]{grid-area:left}
+ #mobile [data-hold=KeyD]{grid-area:right}
+ #hud #mobile .steering svg{width:62%;height:62%;stroke-width:2.8}
+ #hud #mobile button.pressed,#hud #mobile button[data-hold=KeyW].pressed{
+   background:#167751de;color:white;box-shadow:0 0 0 4px #dff7756b,inset 0 0 0 2px #e2fca4
+ }
+ #hud #mobile [data-hold=Boost].pressed{background:#ac5512;box-shadow:0 0 0 3px #ffe498a6,inset 0 0 0 2px #ffc467}
+ #hud #mobile [data-hold=Space].pressed{background:#ae4635;box-shadow:0 0 0 3px #ffd9c3a6,inset 0 0 0 2px #ffdbb1}
+ #hud #mobile #walkStick,.walking #hud #mobile .steering,.walking #hud #mobile .pedals{display:none}
+ .walking #hud #mobile{flex-direction:row}
+ .walking #hud #mobile #walkStick{
+   position:relative;display:grid;place-items:center;flex-shrink:0;
+   width:clamp(116px,33vmin,172px);aspect-ratio:1;touch-action:none;pointer-events:auto;
+   -webkit-touch-callout:none;border-radius:50%;margin-left:clamp(10px,2vw,28px);
+   background:radial-gradient(circle,#193f3345 49%,#082f277d 52%,#10393052);
+   border:1.5px solid #ffffedce;box-shadow:0 2px 7px #17302736
+ }
+ #walkStick i{position:absolute;width:8%;height:8%;transform:rotate(45deg);border:solid #fffff5e0;border-width:2px 0 0 2px}
+ #walkStick i:nth-child(1){top:9%}
+ #walkStick i:nth-child(2){bottom:9%;transform:rotate(225deg)}
+ #walkStick i:nth-child(3){left:9%;transform:rotate(-45deg)}
+ #walkStick i:nth-child(4){right:9%;transform:rotate(135deg)}
+ #walkStick b{position:absolute;width:43%;aspect-ratio:1;background:#fffef1e3;border:2px solid #fffefc;
+   border-radius:50%;box-shadow:0 4px 12px #0d281c59,inset 0 0 0 4px #f3f9d7;
+   transform:translate(var(--dx,0),var(--dy,0));transition:transform .12s ease-out;pointer-events:none}
+ #walkStick.engaged b{transition:none;background:#dcf992}
+ #walkStick.running b{background:#d5fa73;box-shadow:0 0 0 6px #cbed7266,0 4px 12px #0d281c59}
+ #hud #interact{
+   bottom:calc(var(--dock) + var(--padsize) + 8px);
+   max-width:156px;white-space:normal;
+   line-height:1.2;font-size:12px;padding:8px 9px;gap:4px
+ }
+ #hud #interact svg{flex:none}
+ #hud #cruise{
+   position:absolute;display:flex;align-items:center;left:50%;transform:translateX(-50%);
+   bottom:calc(var(--dock) + 2px);height:44px;border-radius:24px;background:#103c32d9;
+   font-size:12px;gap:5px;color:var(--cream);padding:0 12px;white-space:nowrap;
+   border:1px solid #fffb
+ }
+ #hud #cruise span{display:block}
+ #hud #cruise b,.walking #hud #cruise,.cruising #hud #cruise span{display:none}
+ .cruising #hud #cruise b{display:block}
+ .cruising #hud #cruise{background:var(--lime);color:var(--ink)}
+ #hud #cruise svg{color:var(--lime)}
+ .cruising #hud #cruise svg{color:currentColor}
+}
+@media(max-width:355px){
+ #hud #cruise{gap:3px;font-size:11px;padding:0 8px}
+ #hud #interact{font-size:11px;padding:7px 5px}
+}
+@media(max-height:365px) and (orientation:landscape){
+ #hud #mapBtn{width:74px}
+ #hud #speedbox{transform:scale(.63)}
+ #hud #speed{height:48px}
+ #hud #speed .odo{display:none}
+ #hud #speed .read{top:13%}
+}
+
+@media(orientation:portrait) and (pointer:coarse),(orientation:portrait) and (max-width:760px){
+ #home .startBtn>svg:last-child{display:none}
+ #home .turnHint{display:inline-flex;align-items:center;gap:3px;margin-left:auto;font-size:11px;letter-spacing:0;opacity:.83}
+ #hud #cruise{bottom:calc(var(--dock) + var(--pedal) + 8px)}
+}
+@media(orientation:landscape) and (max-height:525px),(orientation:landscape) and (pointer:coarse){
+ #hud #interact,#hud #cruise{transform:none;left:auto;right:calc(max(var(--side),env(safe-area-inset-right)) + 2 * var(--pedal) + var(--gutter) + 10px);bottom:calc(var(--dock) + var(--pedal)*.5 - 22px);min-height:44px;max-width:min(138px,19vw)}
+ #hud #cruise{left:calc(max(var(--side),env(safe-area-inset-left)) + 2 * var(--pedal) + var(--gutter) + 10px);right:auto}
+ .walking #hud #interact{right:max(var(--side),env(safe-area-inset-right));max-width:160px}
+ #hud #surveyBtn{top:max(var(--pad),env(safe-area-inset-top));left:calc(max(var(--pad),env(safe-area-inset-left)) + 161px)}
+}
+@media(orientation:landscape) and (max-height:355px){
+ #hud{--dock:max(17px,env(safe-area-inset-bottom));--pedal:clamp(49px,17vh,59px)}
+}
+@media(orientation:portrait) and (max-height:680px){
+ body:not(.onRoute) #notices{top:calc(max(var(--pad),env(safe-area-inset-top)) + 128px);font-size:11px;padding:8px 12px}
+}
+
+@media(orientation:portrait) and (pointer:coarse),(orientation:portrait) and (max-width:760px){
+ .onRoute #notices{top:calc(max(12px,env(safe-area-inset-top)) + 114px)}
+ body:not(.onRoute) #hud #interact,.walking #hud #interact{
+   max-width:min(130px,38vw);min-height:44px;transform:none;
+   left:max(var(--side),env(safe-area-inset-left));bottom:calc(var(--dock) + var(--pedal) + 13px)
+ }
+ body:not(.onRoute) #hud:has(#mobile:not(.mirror)) #interact,.walking #hud #interact,body.walking:not(.onRoute) #hud #interact{right:max(var(--side),env(safe-area-inset-right));left:auto}
+ .walking #hud #interact,body.walking:not(.onRoute) #hud #interact{bottom:calc(var(--dock) + 7px)}
+ .cruising:not(.onRoute) #hud #interact{bottom:calc(var(--dock) + var(--padsize) + 8px)}
+}
+@media(pointer:coarse),(max-width:760px),(max-height:525px){
+ .walking #hud #speedbox{display:none}
+}
+@media(orientation:landscape) and (max-height:350px){
+ #panel.help article{padding:13px 17px}
+ #panel.help header{margin:0}
+ #panel.help header i{width:38px;height:38px}
+ .padTitle{margin:4px 0}
+}
+

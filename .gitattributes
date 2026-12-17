@@ -1,0 +1,5 @@
+# Keep CSP and build inputs identical even with core.autocrlf on Windows.
+* text=auto eol=lf
+play/*.html binary linguist-generated=true
+*.jpg binary
+*.mp4 binary
