@@ -13,8 +13,17 @@ try{
    const page=await browser.newPage({viewport:{width:1440,height:900},deviceScaleFactor:dpr})
    page.on('pageerror',err=>errors.push(err.message))
    page.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,200))})
-   await page.goto(pathToFileURL(resolve(file))+'?qa=1')
-   await page.waitForFunction(()=>window.rideQA!=null)
+   // Hosted runners may compile the first WebGL frame in software. Wait
+   // outside the timing loop and report the actual startup time separately.
+   const hosted=process.env.GITHUB_ACTIONS==='true'
+   const startupMs=hosted?240000:30000
+   await page.goto(pathToFileURL(resolve(file))+'?qa=1',{timeout:startupMs})
+   try{
+     await page.waitForFunction(()=>window.rideQA!=null,undefined,{timeout:startupMs,polling:hosted?250:'raf'})
+   }catch(e){
+     if(errors.length)throw new Error(errors.join(' | '),{cause:e})
+     throw e
+   }
    const setup=await page.evaluate(q=>{
      const {game}=rideQA
      game.manual=true
