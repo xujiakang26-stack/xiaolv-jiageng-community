@@ -2,6 +2,8 @@
 
 **骑上小绿，再逛一次我们的大学。**
 
+[**下载电脑试玩包 · RC5（约 578 KB）**](https://github.com/xujiakang26-stack/xiaolv-jiageng-community/releases/download/v2.0.0-rc.5/xiaolv-jiageng-rc5.zip)　｜　[版本与校验信息](https://github.com/xujiakang26-stack/xiaolv-jiageng-community/releases/tag/v2.0.0-rc.5)　｜　[反馈校园细节或游戏问题](https://github.com/xujiakang26-stack/xiaolv-jiageng-community/issues/new/choose)
+
 从中门出发，经过主三，在月亮桥看一次日落。也可以停下车，走进图书馆，拍一张只属于你的校园明信片。
 
 ![游戏实机封面](art/share.jpg)
@@ -10,7 +12,20 @@
 
 ## 只想玩
 
-拿到同学试玩包后先解压，用电脑上支持 WebGL 2 的新版 Chrome 或 Edge 打开 **小绿漫游嘉庚.html**。无需安装和登录。不要用聊天应用的文件预览打开。网页文件会执行代码，请认准可信来源。
+1. 下载上方的 **xiaolv-jiageng-rc5.zip**。GitHub 的 Code → Download ZIP 和 Source code 是开发用的源码包。
+2. 完整解压，用电脑上支持 WebGL 2 的新版 Chrome 或 Edge 打开 **小绿漫游嘉庚.html**。无需安装和登录。请勿在聊天软件或压缩包中预览。
+3. 点「开始骑行」，按 W 出发。想让小绿带路，按 N 选择十六站漫游。
+
+<details>
+<summary>复制给 WorkBuddy、Codex 或 Claude 的试玩提示词</summary>
+
+```text
+帮我在这台电脑上启动《小绿漫游嘉庚》。从 https://github.com/xujiakang26-stack/xiaolv-jiageng-community/releases/download/v2.0.0-rc.5/xiaolv-jiageng-rc5.zip 下载试玩包，解压到新文件夹，用 Chrome 或 Edge 打开“小绿漫游嘉庚.html”。无需安装依赖或登录，不要上传文件。若你不能操作电脑，请告诉我如何手动打开。
+```
+
+只有能操作本机文件与浏览器的助手才能代为启动。手动解压和打开同样可以玩。
+
+</details>
 
 | 想做什么 | 电脑怎么按 |
 | --- | --- |
